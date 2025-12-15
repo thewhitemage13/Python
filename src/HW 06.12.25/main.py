@@ -5,10 +5,6 @@ from dataclasses import dataclass
 from typing import List, Optional
 import sqlite3
 
-
-# ----------------------------
-# Data models
-# ----------------------------
 @dataclass
 class Actor:
     full_name: str
@@ -26,9 +22,6 @@ class Film:
     actors: List[Actor]
 
 
-# ----------------------------
-# Model (Repository) - SQLite
-# ----------------------------
 class FilmsRepository:
     def __init__(self, db_path: str = "films.db") -> None:
         self.db_path = db_path
@@ -134,10 +127,6 @@ class FilmsRepository:
         conn.commit()
         conn.close()
 
-
-# ----------------------------
-# Template
-# ----------------------------
 class FilmTemplate(ABC):
     @abstractmethod
     def render(self, films: List[Film]) -> str:
@@ -175,10 +164,6 @@ class FilmTemplateSimple(FilmTemplate):
             result += f"- {film.title} ({film.release_year}), {film.genre}, dir. {film.director}\n"
         return result
 
-
-# ----------------------------
-# View
-# ----------------------------
 class FilmsView:
     def __init__(self, model: FilmsRepository) -> None:
         self.model = model
@@ -187,10 +172,6 @@ class FilmsView:
         films = self.model.get_films()
         return template.render(films)
 
-
-# ----------------------------
-# Console helpers (Controller-like part)
-# ----------------------------
 def input_int(prompt: str, min_value: Optional[int] = None, max_value: Optional[int] = None) -> int:
     while True:
         raw = input(prompt).strip()
